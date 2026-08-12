@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>আমি দুঃখিত</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0d0d12;
+    --bg-deep: #08080b;
+    --glass: rgba(255,255,255,0.045);
+    --glass-border: rgba(255,255,255,0.09);
+    --purple-deep: #2a1f3d;
+    --purple: #6d5497;
+    --purple-soft: #a98fd2;
+    --lilac: #cbb6ea;
+    --ink: #ece8f2;
+    --ink-dim: #b9b2c7;
+    --ember: #d99aa8;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    width:100%; overflow-x:hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family:'Jost', sans-serif;
+    scroll-behavior:smooth;
+  }
+
+  body{
+    background:
+      radial-gradient(ellipse 120% 60% at 50% -10%, rgba(109,84,151,0.28), transparent 60%),
+      radial-gradient(ellipse 100% 50% at 50% 110%, rgba(42,31,61,0.5), transparent 60%),
+      var(--bg-deep);
+    min-height:100vh;
+  }
+
+  .bn{ font-family:'Noto Serif Bengali', serif; }
+  .en-serif{ font-family:'Cormorant Garamond', serif; }
+
+  /* ---------- Ambient grain / stars ---------- */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:1; opacity:0.035; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Audio overlay ---------- */
+  #unmuteOverlay{
+    position:fixed; left:50%; bottom:28px; transform:translateX(-50%);
+    z-index:999; padding:12px 22px; border-radius:999px;
+    background: rgba(20,16,28,0.55); backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border:1px solid var(--glass-border);
+    color:var(--lilac); font-size:14px; letter-spacing:0.03em;
+    display:flex; align-items:center; gap:10px; cursor:pointer;
+    box-shadow:0 8px 30px rgba(0,0,0,0.4);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  #unmuteOverlay.hidden{ opacity:0; pointer-events:none; transform:translateX(-50%) translateY(10px); }
+  #unmuteOverlay .dot{
+    width:8px; height:8px; border-radius:50%; background:var(--purple-soft);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:.4; transform:scale(0.85);} 50%{opacity:1; transform:scale(1.15);} }
+
+  /* ---------- Page wrapper / transitions ---------- */
+  .view{
+    position:relative; z-index:2;
+    width:100%;
+    transition: opacity 0.9s ease;
+  }
+  .view.fade-out{ opacity:0; pointer-events:none; }
+  #page2{ display:none; }
+
+  section{
+    width:100%; max-width:560px; margin:0 auto;
+    padding: 0 20px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-top: max(64px, 8vh);
+    padding-bottom: 36px;
+    text-align:center;
+  }
+  .hero .eyebrow{
+    font-size:12px; letter-spacing:0.35em; text-transform:uppercase;
+    color: var(--purple-soft); opacity:0; animation: rise 1s ease forwards 0.2s;
+  }
+  .hero h1{
+    font-family:'Cormorant Garamond', serif; font-weight:500; font-style:italic;
+    font-size: clamp(34px, 10vw, 46px); line-height:1.15; margin-top:14px;
+    color: var(--ink); opacity:0; animation: rise 1.1s ease forwards 0.45s;
+  }
+  .hero .bn-line{
+    margin-top:22px; font-size: clamp(19px,5.2vw,23px); line-height:1.75;
+    color: var(--ink-dim); opacity:0; animation: rise 1.1s ease forwards 0.8s;
+  }
+  @keyframes rise{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+
+  .hairline{
+    width:56px; height:1px; margin: 30px auto 0; background: linear-gradient(90deg, transparent, var(--purple-soft), transparent);
+    opacity:0; animation: rise 1s ease forwards 1.05s;
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery-wrap{ padding: 40px 0 10px; }
+  .gallery-label{
+    text-align:center; font-size:12px; letter-spacing:0.3em; text-transform:uppercase;
+    color: var(--ink-dim); margin-bottom:22px;
+  }
+  .gallery{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:10px;
+  }
+  .gallery figure{
+    position:relative; border-radius:18px; overflow:hidden;
+    border:1px solid var(--glass-border);
+    background: var(--glass);
+    aspect-ratio: 3/4;
+    box-shadow: 0 0 0 rgba(169,143,210,0);
+    transition: box-shadow .4s ease, transform .4s ease;
+  }
+  .gallery figure:nth-child(3n+1){ grid-column: span 2; aspect-ratio: 16/10; }
+  .gallery img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter: saturate(0.92) contrast(1.03);
+  }
+  .gallery figure::after{
+    content:''; position:absolute; inset:0; border-radius:18px;
+    box-shadow: inset 0 0 40px rgba(109,84,151,0.0);
+    transition: box-shadow .4s ease;
+  }
+  .gallery figure.in-view::after{ box-shadow: inset 0 0 30px rgba(169,143,210,0.18); }
+  .gallery figure.in-view{ transform: translateY(-2px); }
+
+  /* ---------- Message 1 ---------- */
+  .message1{ padding: 46px 0 8px; }
+  .glass-card{
+    background: var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:22px;
+    padding: 28px 22px;
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+  .message1 p{
+    font-size: clamp(17px, 4.6vw, 19px); line-height:1.9; color: var(--ink-dim);
+  }
+  .message1 p + p{ margin-top:16px; }
+  .message1 .accent{ color: var(--lilac); }
+
+  /* ---------- Trigger button ---------- */
+  .trigger-wrap{ padding: 46px 0 min(80px, 9vh); text-align:center; }
+  #angryBtn{
+    -webkit-appearance:none; appearance:none; border:none; cursor:pointer;
+    font-family:'Noto Serif Bengali', serif; font-size: clamp(18px, 5vw, 21px); font-weight:600;
+    color: var(--bg-deep);
+    background: linear-gradient(135deg, var(--lilac), var(--purple-soft));
+    padding: 18px 40px; border-radius:999px;
+    box-shadow: 0 12px 40px rgba(169,143,210,0.35), 0 0 0 1px rgba(255,255,255,0.15) inset;
+    transition: transform .25s ease, box-shadow .25s ease;
+    letter-spacing: 0.01em;
+  }
+  #angryBtn:active{ transform: scale(0.96); box-shadow: 0 6px 20px rgba(169,143,210,0.3); }
+  .trigger-hint{
+    margin-top:14px; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color: var(--ink-dim); opacity:0.6;
+  }
+
+  /* ---------- Page 2 ---------- */
+  #page2 .hero{ padding-top: max(48px, 6vh); }
+  .video-wrap{ padding: 10px 0 0; }
+  .video-frame{
+    position:relative; border-radius:24px; padding:3px;
+    background: linear-gradient(140deg, var(--purple-soft), var(--purple-deep) 60%, var(--ember));
+    box-shadow: 0 0 50px rgba(169,143,210,0.25);
+  }
+  .video-frame video{
+    width:100%; display:block; border-radius:21px; background:#000;
+  }
+
+  .confession{ padding: 40px 0 10px; }
+  .confession .glass-card{ padding: 30px 22px 26px; }
+  .confession .label{
+    font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color: var(--ember);
+    margin-bottom:18px; display:block;
+  }
+  .confession p{
+    font-family:'Noto Serif Bengali', serif;
+    font-size: clamp(17px, 4.6vw, 18.5px); line-height:2.05; color: var(--ink);
+  }
+  .confession p.en{
+    font-family:'Cormorant Garamond', serif; font-style:italic; color: var(--ink-dim);
+    font-size: clamp(18px, 4.8vw, 20px); line-height:1.85;
+  }
+  .confession p + p{ margin-top:20px; }
+  .confession .sign{
+    margin-top:28px; text-align:right; font-family:'Cormorant Garamond', serif; font-style:italic;
+    color: var(--purple-soft); font-size:20px;
+  }
+
+  footer{
+    padding: 54px 0 40px; text-align:center;
+  }
+  footer .built{
+    display:inline-block; font-size:11px; letter-spacing:0.25em; text-transform:uppercase;
+    color: var(--ink-dim); opacity:0.5;
+    animation: breathe 3.5s ease-in-out infinite;
+  }
+  @keyframes breathe{ 0%,100%{ opacity:0.28; } 50%{ opacity:0.7; } }
+
+  @media (min-width: 640px){
+    .gallery figure:nth-child(3n+1){ grid-column: span 1; aspect-ratio: 3/4; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<audio id="bgAudio" src="assets/videoplayback.weba" loop preload="auto" playsinline></audio>
+
+<div id="unmuteOverlay">
+  <span class="dot"></span>
+  <span>Tap to play music</span>
+</div>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="view" id="page1">
+
+  <section class="hero">
+    <div class="eyebrow bn">তোর জন্য</div>
+    <h1>My Best Friend...</h1>
+    <p class="bn-line bn">আমি সত্যিই অনেক বড় একটা ভুল করে ফেলেছি।</p>
+    <div class="hairline"></div>
+  </section>
+
+  <section class="gallery-wrap">
+    <div class="gallery-label">কিছু মুহূর্ত</div>
+    <div class="gallery" id="galleryGrid">
+      <figure><img loading="lazy" src="assets/Annotation_2026-08-12_232151.png" alt=""></figure>
+      <figure><img loading="lazy" src="assets/Annotation_2026-08-12_232206.png" alt=""></figure>
+      <figure><img loading="lazy" src="assets/Annotation_2026-08-12_232237.png" alt=""></figure>
+      <figure><img loading="lazy" src="assets/Annotation_2026-08-12_232250.png" alt=""></figure>
+      <figure><img loading="lazy" src="assets/Annotation_2026-08-12_232306.png" alt=""></figure>
+      <figure><img loading="lazy" src="assets/Annotation_2026-08-12_232318.png" alt=""></figure>
+      <figure><img loading="lazy" src="assets/Annotation_2026-08-12_232332.png" alt=""></figure>
+      <figure><img loading="lazy" src="assets/Annotation_2026-08-12_232344.png" alt=""></figure>
+      <figure><img loading="lazy" src="assets/Annotation_2026-08-12_232357.png" alt=""></figure>
+    </div>
+  </section>
+
+  <section class="message1">
+    <div class="glass-card bn">
+      <p>জানি, কথায় সব ঠিক হয় না। কিন্তু তবুও বলছি — যা হয়েছে, সেটা ঠিক হয়নি, আর আমি সেটা লুকাতে চাই না।</p>
+      <p>তুই আমার কাছে <span class="accent">সবচেয়ে দামি বন্ধু</span>, আর তোকে কষ্ট দেওয়ার পর থেকে নিজের কাছেই নিজেকে ভালো লাগছে না।</p>
+    </div>
+  </section>
+
+  <section class="trigger-wrap">
+    <button id="angryBtn" type="button">রাগ ভাঙে নাই?</button>
+    <div class="trigger-hint">টাচ করে দেখ</div>
+  </section>
+
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="view" id="page2">
+
+  <section class="hero">
+    <div class="eyebrow bn">এবার পুরোটা শোন</div>
+    <h1>I'm listening now.</h1>
+    <div class="hairline"></div>
+  </section>
+
+  <section class="video-wrap">
+    <div class="video-frame">
+      <video id="mainVideo" src="assets/1000030054.mp4" controls playsinline preload="metadata"></video>
+    </div>
+  </section>
+
+  <section class="confession">
+    <div class="glass-card">
+      <span class="label">সম্পূর্ণ স্বীকারোক্তি</span>
+      <p class="bn">আমি জানি আমি তোকে অনেক কষ্ট দিয়েছি। তোকে আঘাত করার কোনো ইচ্ছে আমার কখনোই ছিল না, কিন্তু কষ্টটা তো তোকেই পেতে হলো — আর সেটাই আমাকে সবচেয়ে বেশি ভাঙে।</p>
+      <p class="bn">সম্পূর্ণ দোষ আমার। এতে তোর কোনো ভুল নেই। আমি আমার কোনো কাজের অজুহাত দেব না, কোনো কৈফিয়ত দেব না। শুধু বলব — আমি ভুল করেছি, আর আমি সেটার সম্পূর্ণ দায়িত্ব নিচ্ছি।</p>
+      <p class="en en-serif">I never meant to hurt you. But I did — and that's on me, completely. No excuses, no deflecting. Just the truth: I was wrong, and I'm so, so sorry.</p>
+      <p class="bn">তোকে এভাবে কষ্টে দেখে আমার বুকের ভেতরটা ভেঙে যাচ্ছে। আমি শুধু চাই তুই জানিস, তুই আমার কাছে কতটা গুরুত্বপূর্ণ — আর আমি সত্যিই, সত্যিই দুঃখিত।</p>
+      <div class="sign en-serif">— Rumon</div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="built bn">Build by Rumon</span>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  const audio = document.getElementById('bgAudio');
+  const overlay = document.getElementById('unmuteOverlay');
+  const page1 = document.getElementById('page1');
+  const page2 = document.getElementById('page2');
+  const angryBtn = document.getElementById('angryBtn');
+  const video = document.getElementById('mainVideo');
+
+  function hideOverlay(){ overlay.classList.add('hidden'); }
+
+  function tryPlay(){
+    const p = audio.play();
+    if (p !== undefined){
+      p.then(hideOverlay).catch(()=>{ /* blocked - keep overlay visible */ });
+    }
+  }
+
+  window.addEventListener('load', tryPlay);
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'visible' && audio.paused) tryPlay();
+  });
+
+  overlay.addEventListener('click', function(){
+    audio.muted = false;
+    tryPlay();
+    hideOverlay();
+  });
+
+  // Any first tap anywhere also tries to unlock audio (mobile autoplay policies)
+  document.body.addEventListener('touchstart', function once(){
+    if (audio.paused) tryPlay();
+  }, { once:true, passive:true });
+
+  angryBtn.addEventListener('click', function(){
+    page1.classList.add('fade-out');
+    setTimeout(function(){
+      page1.style.display = 'none';
+      page2.style.display = 'block';
+      window.scrollTo({ top:0, behavior:'auto' });
+      requestAnimationFrame(function(){
+        page2.classList.remove('fade-out');
+        page2.style.opacity = '0';
+        requestAnimationFrame(function(){
+          page2.style.transition = 'opacity 0.9s ease';
+          page2.style.opacity = '1';
+        });
+      });
+    }, 650);
+  });
+
+  // Pause bg music while the confession video plays, resume after
+  video.addEventListener('play', function(){
+    if (!audio.paused) audio.volume = 0.15;
+  });
+  video.addEventListener('pause', function(){ audio.volume = 1; });
+  video.addEventListener('ended', function(){ audio.volume = 1; });
+
+  // Gentle glow on gallery photos as they enter view
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) e.target.classList.add('in-view');
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.gallery figure').forEach(function(f){ io.observe(f); });
+  }
+})();
+</script>
+
+</body>
+</html>
